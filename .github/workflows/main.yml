@@ -1,0 +1,13 @@
+on: [push, workflow_dispatch]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+
+      - name: Run Librelane Action
+        uses: ./  # Uses the action in the root directory
+        with:
+          arguments: --version

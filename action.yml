@@ -1,0 +1,26 @@
+name: Run Librelane
+description: Run Librelane easily in your workflow
+branding:
+  icon: "cpu"
+  color: "purple"
+
+inputs:
+  repo:
+    description: The GitHub repository to clone
+    required: false
+    default: https://github.com/librelane/librelane
+  branch:
+    description: The version or branch to checkout
+    required: false
+    default: 2.4.0
+  working-directory:
+    description: The working directory to run Verilator in
+    required: false
+    default: .
+  arguments:
+    description: The arguments to pass to Verilator
+    required: true
+
+runs:
+  using: node20
+  main: dist/index.js
