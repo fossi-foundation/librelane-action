@@ -11,8 +11,11 @@ try {
 
     core.info(`${args}`);
 
-    await exec.exec(`git -c advice.detachedHead=false clone ${repo} --branch ${branch} --depth 1 /opt/librelane`);
-    
+    let ret = await exec.exec(`git -c advice.detachedHead=false clone ${repo} --branch ${branch} --depth 1 /opt/librelane`);
+    if (ret !== 0) {
+        throw new Error(`Failed to clone repository: ${repo}`);
+    }
+
     await lib.nix_ensure(`
         extra-substituters = https://nix-cache.fossi-foundation.org
         extra-trusted-public-keys = nix-cache.fossi-foundation.org:3+K59iFwXqKsL7BNu6Guy0v+uTlwsxYQxjspXzqLYQs=
@@ -20,7 +23,10 @@ try {
 
     await lib.restore_nixstore();
 
-    await exec.exec(`nix-shell /opt/librelane --run "librelane ${args}"`, [], { cwd: workingDirectory });
+    ret = await exec.exec(`nix-shell /opt/librelane --run "librelane ${args}"`, [], { cwd: workingDirectory });
+    if (ret !== 0) {
+        throw new Error(`Failed to run librelane`);
+    }
 
     await lib.cache_nixstore();
 } catch (error) {
